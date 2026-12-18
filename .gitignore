@@ -1,0 +1,10 @@
+.DS_Store
+.build/
+.swiftpm/
+Package.resolved
+dist/
+extension/server/
+.env
+.claude/
+
+extension/icon.png

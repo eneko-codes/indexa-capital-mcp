@@ -1,0 +1,62 @@
+{
+  "manifest_version": "0.3",
+  "name": "indexa-capital-mcp",
+  "display_name": "Indexa Capital",
+  "version": "1.0.0",
+  "description": "Read-only access to your Indexa Capital investment accounts: user data, account details, portfolio and performance, and whether a token is stored",
+  "long_description": "A local MCP server written in Swift, with no external dependencies, exposing five read-only tools against api.indexacapital.com.\n\nThe Indexa Capital API token is not itself read-only: the same credential authorises contributions and withdrawals. This server is the cage that makes it read-only: a closed whitelist of four fixed GET paths, no passthrough of paths or free-form parameters, and every tool declared read-only so a client can act on the guarantee instead of reading it in prose.\n\nEvery result names each account beside its code, then gives the API's own JSON; one longer than 40000 characters is refused with its size rather than cut, and the performance tool returns its summary, with daily data (at most 31 days a call) and the projection only on request. indexa_capital_status says whether a token is stored, with no request and without reading it. An argument a tool does not list is refused.\n\nThe token is kept in the macOS Keychain, read by the system's security tool, and sent only to api.indexacapital.com; it is never written to a file, a log or a response. The server runs inside the macOS App Sandbox and asks macOS for no permission. Every call is logged to ~/Library/Logs/codes.eneko.mcp/: the time, the tool, the name and code of each account, the outcome and the duration, never an amount, a response or an argument value.\n\nNot affiliated with, endorsed by, or connected to Indexa Capital.",
+  "author": {
+    "name": "eneko-codes",
+    "url": "https://github.com/eneko-codes"
+  },
+  "homepage": "https://github.com/eneko-codes/indexa-capital-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eneko-codes/indexa-capital-mcp"
+  },
+  "license": "MIT",
+  "icon": "icon.png",
+  "keywords": [
+    "indexa capital",
+    "investment",
+    "portfolio",
+    "finance"
+  ],
+  "server": {
+    "type": "binary",
+    "entry_point": "server/indexa-capital-mcp",
+    "mcp_config": {
+      "command": "${__dirname}/server/indexa-capital-mcp",
+      "args": [],
+      "env": {}
+    }
+  },
+  "tools": [
+    {
+      "name": "indexa_capital_get_account",
+      "description": "Reads the basic information of one account, its status and its risk profile, from the Indexa Capital API (GET /accounts/{account})."
+    },
+    {
+      "name": "indexa_capital_get_performance",
+      "description": "Reads the performance of one account, its returns, volatility and monthly history, from the Indexa Capital API (GET /accounts/{account}/performance). To name the account it may also read the account's own details once (GET /accounts/{account}). Daily data (valuation, cash flows and return index per day) is read only for the days that from_date and to_date select, at most 31 per call, and the projection only when projection is true."
+    },
+    {
+      "name": "indexa_capital_get_portfolio",
+      "description": "Reads the current portfolio of one account, its positions and its valuation, from the Indexa Capital API (GET /accounts/{account}/portfolio). To name the account it may also read the account's own details once (GET /accounts/{account})."
+    },
+    {
+      "name": "indexa_capital_status",
+      "description": "Checks whether an API token is stored in this Mac's login Keychain, in the item the other tools read (service indexa-capital-api, account your macOS user name). It makes no request to Indexa Capital and never reads the token: only whether the item exists, and it shows no Keychain dialog."
+    },
+    {
+      "name": "indexa_capital_get_user",
+      "description": "Reads the authenticated user's data and the list of their accounts, with their codes, from the Indexa Capital API (GET /users/me)."
+    }
+  ],
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": [
+      "darwin"
+    ]
+  }
+}

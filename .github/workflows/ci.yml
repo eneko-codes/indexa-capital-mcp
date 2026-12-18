@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: macos-26
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Show toolchain
+        run: swift --version
+
+      - name: Build
+        run: swift build --build-tests
+
+      - name: Test
+        run: swift test
+  package:
+    runs-on: macos-26
+
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build, sign and pack
+        run: ./scripts/pack.sh
+
+      - name: Bundle holds what the manifest describes
+        run: |
+          unzip -l dist/indexa-capital-mcp.mcpb
+          for entry in manifest.json icon.png server/indexa-capital-mcp; do
+            unzip -l dist/indexa-capital-mcp.mcpb | grep -q "$entry" \
+              || { echo "::error::$entry missing from the bundle"; exit 1; }
+          done
+      - name: Binary is arm64
+        run: |
+          archs=$(lipo -archs extension/server/indexa-capital-mcp)
+          echo "architectures: $archs"
+          [ "$archs" = "arm64" ] \
+            || { echo "::error::expected arm64 only, got: $archs"; exit 1; }
+
+      - name: Upload bundle for inspection
+        uses: actions/upload-artifact@v4
+        with:
+          name: indexa-capital-mcp-mcpb-adhoc-signed
+          path: dist/indexa-capital-mcp.mcpb
+          retention-days: 14
