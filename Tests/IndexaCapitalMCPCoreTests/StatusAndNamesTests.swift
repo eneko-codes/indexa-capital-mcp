@@ -73,7 +73,7 @@ struct AccountNamesTests {
 
     private func call(_ handler: MCPHandler, _ name: String, _ arguments: String = "{}") async throws -> (blocks: [String], objects: Value?) {
         let reply = await handler.respond(
-            to: #"{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"\#(name)","arguments":\#(arguments)}}"#)
+            to: #"{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}},"name":"\#(name)","arguments":\#(arguments)}}"#)
         let line = try #require(reply)
         let result = try #require(try JSONDecoder().decode(Value.self, from: Data(line.utf8)).objectValue?["result"]?.objectValue)
         let blocks = result["content"]?.arrayValue?.compactMap { $0.objectValue?["text"]?.stringValue } ?? []

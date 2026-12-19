@@ -73,7 +73,7 @@ struct CatalogueTests {
 
     @Test("tools/list advertises the five tools exactly, sorted by name, each with its effect and kind of object")
     func listIsPinned() async throws {
-        let listed = try #require(try await result(#"{"jsonrpc":"2.0","id":1,"method":"tools/list"}"#)["tools"]?.arrayValue)
+        let listed = try #require(try await result(#"{"jsonrpc":"2.0","id":1,"method":"tools/list","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}}}"#)["tools"]?.arrayValue)
         let expected: [(name: String, title: String, tool: Tool, schema: Value, annotations: Value, kind: String)] = [
             ("indexa_capital_get_account", "Indexa Capital account details", ToolCatalog.account, Self.accountSchema, Self.annotations, "account"),
             ("indexa_capital_get_performance", "Indexa Capital performance", ToolCatalog.performance, Self.performanceSchema, Self.annotations, "account performance"),
@@ -95,11 +95,11 @@ struct CatalogueTests {
         }
     }
 
-    @Test("initialize names the server and states the workflow and the read-only rule")
-    func initialize() async throws {
+    @Test("server/discover names the server and states the workflow and the read-only rule")
+    func discover() async throws {
         let answer = try await result(
-            #"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05"}}"#)
-        #expect(answer["serverInfo"] == ["name": "indexa-capital-mcp", "version": .string(IndexaCapitalMCPServer.version)])
+            #"{"jsonrpc":"2.0","id":1,"method":"server/discover","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}}}"#)
+        #expect(answer["_meta"]?.objectValue?["io.modelcontextprotocol/serverInfo"] == ["name": "indexa-capital-mcp", "version": .string(IndexaCapitalMCPServer.version)])
         let instructions = try #require(answer["instructions"]?.stringValue).lowercased()
         #expect(instructions.contains("indexa_capital_get_user"))
         #expect(instructions.contains("read-only"))
