@@ -3,7 +3,7 @@ import Foundation
 public enum IndexaCapitalMCPServer {
 
     public static let name = "indexa-capital-mcp"
-    public static let version = "1.0.0"
+    public static let version = "2.0.0"
 
     public static func run(
         token: any TokenSource = KeychainTokenSource(),
