@@ -34,23 +34,23 @@
   "tools": [
     {
       "name": "indexa_capital_get_account",
-      "description": "Reads the basic information of one account, its status and its risk profile, from the Indexa Capital API (GET /accounts/{account})."
+      "description": "Reads the basic information, status and risk profile of one account."
     },
     {
       "name": "indexa_capital_get_performance",
-      "description": "Reads the performance of one account, its returns, volatility and monthly history, from the Indexa Capital API (GET /accounts/{account}/performance). To name the account it may also read the account's own details once (GET /accounts/{account}). Daily data (valuation, cash flows and return index per day) is read only for the days that from_date and to_date select, at most 31 per call, and the projection only when projection is true."
+      "description": "Reads the performance of one account, with optional daily data and monthly projection."
     },
     {
       "name": "indexa_capital_get_portfolio",
-      "description": "Reads the current portfolio of one account, its positions and its valuation, from the Indexa Capital API (GET /accounts/{account}/portfolio). To name the account it may also read the account's own details once (GET /accounts/{account})."
+      "description": "Reads the current portfolio, positions and valuation of one account."
     },
     {
       "name": "indexa_capital_status",
-      "description": "Checks whether an API token is stored in this Mac's login Keychain, in the item the other tools read (service indexa-capital-api, account your macOS user name). It makes no request to Indexa Capital and never reads the token: only whether the item exists, and it shows no Keychain dialog."
+      "description": "Checks whether an API token is stored in the login Keychain."
     },
     {
       "name": "indexa_capital_get_user",
-      "description": "Reads the authenticated user's data and the list of their accounts, with their codes, from the Indexa Capital API (GET /users/me)."
+      "description": "Reads the authenticated user and the list of their accounts."
     }
   ],
   "compatibility": {

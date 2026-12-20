@@ -23,8 +23,9 @@ struct CatalogueTests {
         "properties": [
             "account": [
                 "type": "string",
-                "description":
-                    "Indexa Capital account code (for example ABCD1234), as indexa_capital_get_user lists it. \(AccountCode.lengths.lowerBound) to \(AccountCode.lengths.upperBound) characters from A-Z and 0-9; lowercase is accepted",
+                "description": "Indexa Capital account code.",
+                "minLength": .int(AccountCode.lengths.lowerBound),
+                "maxLength": .int(AccountCode.lengths.upperBound),
             ]
         ],
         "required": ["account"],
@@ -36,23 +37,22 @@ struct CatalogueTests {
         "properties": [
             "account": [
                 "type": "string",
-                "description":
-                    "Indexa Capital account code (for example ABCD1234), as indexa_capital_get_user lists it. \(AccountCode.lengths.lowerBound) to \(AccountCode.lengths.upperBound) characters from A-Z and 0-9; lowercase is accepted",
+                "description": "Indexa Capital account code.",
+                "minLength": .int(AccountCode.lengths.lowerBound),
+                "maxLength": .int(AccountCode.lengths.upperBound),
             ],
             "from_date": [
                 "type": "string",
-                "description":
-                    "First day of daily data to include, as YYYY-MM-DD, inclusive. Without from_date and to_date, no daily data is returned. With to_date alone, the range starts at the first day there is",
+                "description": "First day of daily data, inclusive, as YYYY-MM-DD.",
             ],
             "to_date": [
                 "type": "string",
-                "description":
-                    "Last day of daily data to include, as YYYY-MM-DD, inclusive. With from_date alone, the range ends at the last day there is. A range may hold at most \(PerformanceResponse.maximumDays) days",
+                "description": "Last day of daily data, inclusive, as YYYY-MM-DD.",
             ],
             "projection": [
                 "type": "boolean",
-                "description":
-                    "Include the monthly projection of expected, best and worst outcomes. Left out by default",
+                "description": "Include the monthly projection.",
+                "default": false,
             ],
         ],
         "required": ["account"],
@@ -95,15 +95,12 @@ struct CatalogueTests {
         }
     }
 
-    @Test("server/discover names the server and states the workflow and the read-only rule")
+    @Test("server/discover names the server and sends no instructions")
     func discover() async throws {
         let answer = try await result(
             #"{"jsonrpc":"2.0","id":1,"method":"server/discover","params":{"_meta":{"io.modelcontextprotocol/protocolVersion":"2026-07-28","io.modelcontextprotocol/clientCapabilities":{}}}}"#)
         #expect(answer["_meta"]?.objectValue?["io.modelcontextprotocol/serverInfo"] == ["name": "indexa-capital-mcp", "version": .string(IndexaCapitalMCPServer.version)])
-        let instructions = try #require(answer["instructions"]?.stringValue).lowercased()
-        #expect(instructions.contains("indexa_capital_get_user"))
-        #expect(instructions.contains("read-only"))
-        #expect(instructions.contains("indexa_capital_status"))
+        #expect(answer["instructions"] == nil)
     }
 
     @Test("Every advertised tool is reachable through dispatch")

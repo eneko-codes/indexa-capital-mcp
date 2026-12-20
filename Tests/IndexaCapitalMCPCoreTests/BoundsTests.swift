@@ -118,7 +118,7 @@ struct BoundsTests {
         #expect(!without.isError)
     }
 
-    @Test("The most days one call returns is the constant the descriptions quote")
+    @Test("The most days one call returns is the constant the refusal quotes")
     func dayLimit() async {
         let january = (1...31).map { String(format: "2031-01-%02d", $0) }
         let body = #"{"portfolios":["# + (january + ["2031-02-01"]).map { #"{"date":"\#($0)"}"# }.joined(separator: ",") + "]}"
@@ -151,20 +151,9 @@ struct BoundsTests {
                     isError: true))
     }
 
-    @Test("The instructions and every tool description are within the longest a client keeps")
+    @Test("Every tool description is within the longest a client keeps")
     func textsWithinTheLimit() {
-        #expect(
-            ToolStandard.overlongTexts(
-                instructions: IndexaCapitalMCPServer.instructions, catalog: ToolCatalog.all()
-            ).isEmpty)
-        #expect(!IndexaCapitalMCPServer.instructions.isEmpty)
-    }
-
-    @Test("The performance tool names the date arguments it takes")
-    func descriptionNamesTheDateArguments() {
-        let description = ToolCatalog.performance.description ?? ""
-        #expect(description.contains("from_date and to_date"))
-        #expect(description.contains("at most \(PerformanceResponse.maximumDays)"))
+        #expect(ToolStandard.overlongDescriptions(ToolCatalog.all()).isEmpty)
     }
 
     @Test("Every schema lists the arguments the dispatcher accepts, and nothing else")

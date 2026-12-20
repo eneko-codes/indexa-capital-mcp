@@ -8,11 +8,11 @@ Not affiliated with, endorsed by, or connected to Indexa Capital.
 
 | Tool | Effect | What it does |
 |---|---|---|
-| `indexa_capital_get_account` | read | Reads the basic information of one account, its status and its risk profile, from the Indexa Capital API (GET /accounts/{account}). |
-| `indexa_capital_get_performance` | read | Reads the performance of one account, its returns, volatility and monthly history, from the Indexa Capital API (GET /accounts/{account}/performance). To name the account it may also read the account's own details once (GET /accounts/{account}). Daily data (valuation, cash flows and return index per day) is read only for the days that from_date and to_date select, at most 31 per call, and the projection only when projection is true. |
-| `indexa_capital_get_portfolio` | read | Reads the current portfolio of one account, its positions and its valuation, from the Indexa Capital API (GET /accounts/{account}/portfolio). To name the account it may also read the account's own details once (GET /accounts/{account}). |
-| `indexa_capital_status` | read | Checks whether an API token is stored in this Mac's login Keychain, in the item the other tools read (service indexa-capital-api, account your macOS user name). It makes no request to Indexa Capital and never reads the token: only whether the item exists, and it shows no Keychain dialog. |
-| `indexa_capital_get_user` | read | Reads the authenticated user's data and the list of their accounts, with their codes, from the Indexa Capital API (GET /users/me). |
+| `indexa_capital_get_account` | read | Reads the basic information, status and risk profile of one account (GET /accounts/{account}). |
+| `indexa_capital_get_performance` | read | Reads the performance of one account, with optional daily data and monthly projection (GET /accounts/{account}/performance). To name the account it may also read the account's own details once (GET /accounts/{account}). Daily data is read only for the days that from_date and to_date select, at most 31 per call, and the projection only when projection is true. |
+| `indexa_capital_get_portfolio` | read | Reads the current portfolio, positions and valuation of one account (GET /accounts/{account}/portfolio). To name the account it may also read the account's own details once (GET /accounts/{account}). |
+| `indexa_capital_status` | read | Checks whether an API token is stored in this Mac's login Keychain, in the item the other tools read (service indexa-capital-api, account your macOS user name). It makes no request to Indexa Capital and never reads the token, and it shows no Keychain dialog. |
+| `indexa_capital_get_user` | read | Reads the authenticated user and the list of their accounts, with their codes (GET /users/me). |
 
 Every result that concerns an account starts with a line that names it beside its code: its name when the API gives one, otherwise its type and status. The API's own JSON follows, unmodified, except for the performance result, which leaves out the daily data and the projection unless the call asks for them and says what it left out.
 
