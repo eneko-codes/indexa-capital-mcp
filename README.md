@@ -33,7 +33,7 @@ Every call is logged to `~/Library/Logs/codes.eneko.mcp/indexa-capital-mcp-<date
 
 ### Requirements
 
-- macOS 26 or later, Apple silicon
+- macOS 27.3 or later, Apple silicon
 - Swift 6.0 or later, only to build from source (it comes with Xcode or the Command Line Tools)
 - An Indexa Capital account and API token
 
@@ -77,8 +77,8 @@ The suite needs no token and touches no account: it runs against an invented tok
 - Responses are capped at 1 MiB, the performance response at 16 MiB, and redirects are refused. The performance response grows by a day of data every day the account is open; 16 MiB is decades of it, but a response past the cap is refused, not read.
 - The line that names the account counts toward the longest result, so a response a few characters under that limit can be refused.
 - A day counts as daily data by its shape: a row of `portfolios` with a `date`, or an object whose every key is a day written `YYYYMMDD`. If the API starts sending daily data in another shape, that part is passed through whole until the server learns it.
-- An account's name comes from the `name`, `type` and `status` members of the API's account data. Those members were assumed from the API's reference, not read from a live answer in this version.
-- Run against the real API and the real Keychain in this version: nothing. Every tool was exercised against invented answers, and the Keychain lookup of `indexa_capital_status` against an item that does not exist. Whether `/usr/bin/security` reads the item from inside the sandbox rests on an earlier check of the real server and was not repeated.
+- An account's name comes from the `name`, `type` and `status` members of the API's account data. Those members were assumed from the API's reference, not read from a live answer.
+- Not run against the real API or a stored token. Every tool is exercised against invented answers, and the Keychain lookup of `indexa_capital_status` against an item that does not exist. No test covers whether `/usr/bin/security` reads the item from inside the sandbox.
 
 ## Licence
 

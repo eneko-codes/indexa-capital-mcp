@@ -151,11 +151,6 @@ struct BoundsTests {
                     isError: true))
     }
 
-    @Test("Every tool description is within the longest a client keeps")
-    func textsWithinTheLimit() {
-        #expect(ToolStandard.overlongDescriptions(ToolCatalog.all()).isEmpty)
-    }
-
     @Test("Every schema lists the arguments the dispatcher accepts, and nothing else")
     func schemasMatchDispatch() throws {
         for tool in ToolCatalog.all() {

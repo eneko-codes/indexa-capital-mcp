@@ -3,7 +3,7 @@ import PackageDescription
 
 let package = Package(
     name: "indexa-capital-mcp",
-    platforms: [.macOS("26.0")],
+    platforms: [.macOS("27.3")],
     targets: [
         .target(name: "IndexaCapitalMCPCore"),
         .executableTarget(

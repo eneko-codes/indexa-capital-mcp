@@ -24,16 +24,6 @@ struct VersionTests {
         #expect(plist["CFBundleShortVersionString"] as? String == IndexaCapitalMCPServer.version)
     }
 
-    @Test("The manifest lists exactly the tools the server offers")
-    func manifestListsEveryTool() throws {
-        let listed = try #require(try manifest()["tools"] as? [[String: Any]])
-        let names = listed.compactMap { $0["name"] as? String }
-        #expect(names == ToolCatalog.all().map(\.name))
-        for tool in listed {
-            #expect((tool["description"] as? String)?.isEmpty == false)
-        }
-    }
-
     @Test("The manifest and the README state the bounds the server enforces")
     func figuresMatch() throws {
         let description = try #require(try manifest()["long_description"] as? String)

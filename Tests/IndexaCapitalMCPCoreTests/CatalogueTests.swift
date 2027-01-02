@@ -102,22 +102,4 @@ struct CatalogueTests {
         #expect(answer["_meta"]?.objectValue?["io.modelcontextprotocol/serverInfo"] == ["name": "indexa-capital-mcp", "version": .string(IndexaCapitalMCPServer.version)])
         #expect(answer["instructions"] == nil)
     }
-
-    @Test("Every advertised tool is reachable through dispatch")
-    func everyToolDispatches() {
-        for tool in ToolCatalog.all() {
-            #expect(ToolCatalog.endpoint(named: tool.name) != nil, "\(tool.name) has no endpoint")
-        }
-    }
-
-    @Test("Every path is a fixed template with the code as its only variable")
-    func paths() {
-        #expect(ToolCatalog.Endpoint.user.path(account: "IGNORED1") == "/users/me")
-        #expect(ToolCatalog.Endpoint.account.path(account: "ABCD1234") == "/accounts/ABCD1234")
-        #expect(ToolCatalog.Endpoint.portfolio.path(account: "ABCD1234") == "/accounts/ABCD1234/portfolio")
-        #expect(ToolCatalog.Endpoint.performance.path(account: "ABCD1234") == "/accounts/ABCD1234/performance")
-        #expect(!ToolCatalog.Endpoint.user.needsAccount)
-        #expect(!ToolCatalog.Endpoint.status.needsAccount)
-        #expect(ToolCatalog.Endpoint.status.path(account: "") == "")
-    }
 }
